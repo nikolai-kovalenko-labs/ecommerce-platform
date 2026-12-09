@@ -1,0 +1,27 @@
+info:
+  name: 06 Checkout
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{host}}/api/orders/checkout"
+  auth: inherit
+
+runtime:
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.id
+        method: jsonq
+      variable:
+        name: orderId
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

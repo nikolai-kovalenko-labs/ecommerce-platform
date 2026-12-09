@@ -1,0 +1,20 @@
+name: local
+variables:
+  - name: host
+    value: http://localhost:8080
+    description: ""
+  - name: token
+    value: ""
+    description: ""
+  - name: adminToken
+    value: ""
+    description: ""
+  - name: orderId
+    value: ""
+    description: ""
+  - name: productId
+    value: 080b4f46-31bd-46b9-a0e5-37779a468327
+    description: ""
+  - name: userId
+    value: ""
+    description: ""

@@ -1,0 +1,22 @@
+info:
+  name: A6 Create category
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{host}}/api/categories"
+  body:
+    type: json
+    data: |-
+      { 
+        "name": "Toys" 
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

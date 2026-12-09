@@ -1,0 +1,22 @@
+info:
+  name: A3 Change roles
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{host}}/api/users/{{userId}}/roles"
+  body:
+    type: json
+    data: |-
+      { 
+        "roles": ["CUSTOMER", "ADMIN"] 
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,89 @@
+### Demo flow for IntelliJ HTTP Client / VS Code REST Client. Everything goes through the API gateway (:8080).
+@host = http://localhost:8080
+
+### 1. Register a customer
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "kovalenko.ya1@gmail.com", "password": "Passw0rd!", "fullName": "Alice" }
+
+### 2. Login (stores the JWT for the following requests)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "kovalenko.ya1@gmail.com", "password": "Passw0rd!" }
+
+> {% client.global.set("token", response.body.accessToken); %}
+
+### 3. Browse products: search + filter + pagination + sorting (public)
+GET {{host}}/api/products?q=lap&minPrice=100&maxPrice=2000&sortBy=price&direction=asc&page=0&size=10
+
+### 4. Add to cart (seeded demo product ids)
+POST {{host}}/api/cart/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "productId": "55555555-5555-5555-5555-555555555555", "quantity": 2 }
+
+### 5. View cart
+GET {{host}}/api/cart
+Authorization: Bearer {{token}}
+
+### 6. Checkout -> order is PENDING, the saga runs asynchronously
+POST {{host}}/api/orders/checkout
+Authorization: Bearer {{token}}
+
+> {% client.global.set("orderId", response.body.id); %}
+
+### 7. Order status (re-run after a second: CONFIRMED, or CANCELLED with a reason)
+GET {{host}}/api/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 8. Order history
+GET {{host}}/api/orders?page=0&size=10
+Authorization: Bearer {{token}}
+
+### 9. Payment status
+GET {{host}}/api/payments/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 10. Refund -> payment.refunded -> order REFUNDED + stock restocked + email
+POST {{host}}/api/payments/orders/{{orderId}}/refund
+Authorization: Bearer {{token}}
+
+### --- Failure scenarios ---------------------------------------------------------
+
+### A. Out of stock: "Clean Code" has only 5 copies -> order is CANCELLED (inventory.rejected)
+POST {{host}}/api/cart/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "productId": "66666666-6666-6666-6666-666666666666", "quantity": 10 }
+
+### B. Payment declined: a cart above 5000 (e.g. 5 laptops) -> reserved stock is released (compensation)
+POST {{host}}/api/cart/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "productId": "11111111-1111-1111-1111-111111111111", "quantity": 5 }
+
+### --- Admin (demo admin is created on startup of user-service) --------------------
+
+### Admin login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "Admin12345!" }
+
+> {% client.global.set("adminToken", response.body.accessToken); %}
+
+### Set stock
+PUT {{host}}/api/inventory/66666666-6666-6666-6666-666666666666
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "available": 50 }
+
+### Customers get 403 on admin endpoints
+GET {{host}}/api/users
+Authorization: Bearer {{token}}

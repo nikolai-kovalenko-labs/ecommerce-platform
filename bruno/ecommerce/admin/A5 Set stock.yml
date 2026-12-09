@@ -1,0 +1,22 @@
+info:
+  name: A5 Set stock
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{host}}/api/inventory/66666666-6666-6666-6666-666666666666"
+  body:
+    type: json
+    data: |-
+      { 
+        "available": 50 
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

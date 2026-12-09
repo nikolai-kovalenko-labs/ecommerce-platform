@@ -1,0 +1,16 @@
+info:
+  name: 10 Refund
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{host}}/api/payments/orders/{{orderId}}/refund"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

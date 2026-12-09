@@ -1,0 +1,16 @@
+info:
+  name: 11 Clear cart
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{host}}/api/cart"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

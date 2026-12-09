@@ -1,0 +1,19 @@
+info:
+  name: 04 Add to cart
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{host}}/api/cart/items"
+  body:
+    type: json
+    data: '{ "productId": "55555555-5555-5555-5555-555555555555", "quantity": 2 }'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

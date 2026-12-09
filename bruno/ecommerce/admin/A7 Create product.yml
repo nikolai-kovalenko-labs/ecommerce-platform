@@ -1,0 +1,26 @@
+info:
+  name: A7 Create product
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{host}}/api/products"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Test Product",
+        "description": "Created from Bruno",
+        "price": 19.99,
+        "sku": "TEST-001",
+        "categoryId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

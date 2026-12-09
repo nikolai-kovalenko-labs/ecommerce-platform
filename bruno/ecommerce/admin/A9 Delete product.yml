@@ -1,0 +1,16 @@
+info:
+  name: A9 Delete product
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: "{{host}}/api/products/{{productId}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

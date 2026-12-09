@@ -1,0 +1,26 @@
+info:
+  name: A8 Update product
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{host}}/api/products/{{productId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Test Product",
+        "description": "Created from Bruno",
+        "price": 25.99,
+        "sku": "TEST-001",
+        "categoryId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
